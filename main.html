@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodFriend</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">FoodFriend</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Menu Section -->
+            <section class="menu-section">
+                <h2 class="section-title">Menu</h2>
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Menu items will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Order Section -->
+            <section class="order-section">
+                <h2 class="section-title">Current Order</h2>
+                <div class="order-items" id="order-items">
+                    <!-- Order items will be dynamically added here -->
+                    <p class="empty-order-message">No items in order. Select items from the menu.</p>
+                </div>
+                
+                <div class="order-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total:</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+                </div>
+                
+                <div class="order-actions">
+                    <button class="btn btn-primary" id="pay-now-btn">
+                        <i class="fas fa-qrcode"></i> PAY NOW
+                    </button>
+                    <button class="btn btn-secondary" id="generate-invoice-btn">
+                        <i class="fas fa-receipt"></i> GENERATE INVOICE
+                    </button>
+                    <button class="btn btn-warning" id="clear-cart-btn">
+                        <i class="fas fa-trash"></i> CLEAR CART
+                    </button>
+                    <button class="btn btn-success" id="sales-report-btn">
+                        <i class="fas fa-chart-bar"></i> SALES REPORT
+                    </button>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Invoice Section -->
+        <div class="invoice" id="invoice">
+            <div class="invoice-header">
+                <h2>FoodFriend</h2>
+                <p>Invoice #INV-001</p>
+                <p>Date: <span id="invoice-date"></span></p>
+            </div>
+            
+            <div class="invoice-details">
+                <p><strong>Customer:</strong> Walk-in Customer</p>
+                <p><strong>Table No:</strong> -</p>
+            </div>
+            
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="invoice-items">
+                    <!-- Invoice items will be dynamically added here -->
+                </tbody>
+            </table>
+            
+            <div class="invoice-total">
+                Total: <span id="invoice-total">₹0.00</span>
+            </div>
+            
+            <div class="invoice-actions">
+                <button class="btn btn-primary" id="print-invoice-btn">
+                    <i class="fas fa-print"></i> Print
+                </button>
+                <button class="btn btn-secondary" id="close-invoice-btn">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Payment</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p>Scan the QR code below to complete your payment</p>
+            <div class="qr-code">
+                <img src="c:\Users\Thinkpad\Downloads\qr.jpeg.jpeg" alt="QR Code">
+            </div>
+            <p>Total Amount: <strong id="payment-amount">₹0.00</strong></p>
+            <button class="btn btn-success" id="confirm-payment">Confirm Payment</button>
+        </div>
+    </div>
+
+    <!-- Sales Report Modal -->
+    <div class="modal" id="sales-report-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Monthly Sales Report</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="sales-months" id="sales-months">
+                <!-- Sales months will be dynamically added here -->
+            </div>
+            
+            <div class="sales-report-summary">
+                <div class="summary-row">
+                    <span>Total Revenue:</span>
+                    <span id="total-revenue">₹0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Most Popular Item:</span>
+                    <span id="popular-item">-</span>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="close-report-btn" style="margin-top: 15px; width: 100%;">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Billing, Invoices & Sales Reports</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+
+
+
+
+
+    
+</body>
+</html>
